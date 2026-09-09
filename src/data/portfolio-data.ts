@@ -33,6 +33,16 @@ export interface ExperienceItem {
   location: string;
 }
 
+export interface WhatIDoItem {
+  id: string;
+  title: string;
+  description: string;
+  sentenceReveal: string;
+  features: string[];
+  icon: string;
+  gradient: string;
+}
+
 export interface ServiceItem {
   title: string;
   description: string;
@@ -81,6 +91,7 @@ export const PORTFOLIO_DATA = {
       id: "web-dev",
       title: "Web Application Development",
       description: "Building production-ready, ultra-fast web applications with modern architectures and clean maintainable code.",
+      sentenceReveal: "Architected for clean component separation, 99+ Core Web Vitals, and sub-second page loads.",
       features: [
         "React.js & Next.js (App Router)",
         "TypeScript & Clean Architecture",
@@ -96,6 +107,7 @@ export const PORTFOLIO_DATA = {
       id: "mobile-dev",
       title: "Mobile App Development",
       description: "Crafting native-like cross-platform mobile apps for iOS and Android using React Native and Expo.",
+      sentenceReveal: "Engineered for cross-platform efficiency, offline-first sync, and 60 FPS native responsiveness.",
       features: [
         "React Native & Expo Ecosystem",
         "iOS & Android Deployment",
@@ -111,6 +123,7 @@ export const PORTFOLIO_DATA = {
       id: "backend-cloud",
       title: "Backend & Cloud Systems",
       description: "Designing robust database schemas, scalable microservices, and automated cloud deployment pipelines.",
+      sentenceReveal: "Architected for scalable microservices, 99.9% service uptime, and sub-100ms API latency.",
       features: [
         "Express.js & NestJS REST APIs",
         "PostgreSQL & Prisma ORM",
@@ -122,7 +135,7 @@ export const PORTFOLIO_DATA = {
       icon: "server",
       gradient: "from-purple-500/20 to-emerald-500/10",
     },
-  ],
+  ] as WhatIDoItem[],
 
   projects: [
     {
@@ -341,26 +354,26 @@ export const PORTFOLIO_DATA = {
   experience: [
     {
       company: "LS Apps Solution",
-      role: "Full Stack Developer",
+      role: "Senior Software Engineer",
       period: "2025 – Present",
       location: "UAE Remote",
-      description: "Developing scalable web, mobile & e-commerce platforms, integrating payment gateways, and architecting cloud-ready microservices for UAE and international enterprise clients.",
-      skills: ["React", "Next.js", "Node.js", "React Native", "PostgreSQL"],
+      description: "Architecting scalable web, mobile & e-commerce platforms, integrating N-Genius payment gateways, and deploying cloud infrastructure on AWS EC2 with Docker and Redis.",
+      skills: ["React", "Next.js", "Node.js", "React Native", "PostgreSQL", "AWS", "Docker"],
     },
     {
       company: "Cirakas Consulting",
-      role: "Senior Web Developer",
+      role: "Software Engineer",
       period: "2018 – 2025",
       location: "Kerala, India",
-      description: "Led full-stack engineering for major client projects including DICOM medical imaging tools, radiology workflows, and responsive admin portals.",
-      skills: ["React.js", "TypeScript", "Node.js", "Express", "MongoDB"],
+      description: "Led full-stack engineering for major healthcare and enterprise platforms including Precision Heart telehealth, DICOM medical imaging tools, radiology workflows, and real-time patient queue systems.",
+      skills: ["React.js", "TypeScript", "Node.js", "Express", "MongoDB", "WebSockets"],
     },
     {
       company: "AIBI Technologies",
-      role: "Web Developer",
+      role: "Software Developer",
       period: "2016 – 2018",
       location: "Kerala, India",
-      description: "Built interactive web applications, reusable UI components, admin dashboards, and database integrations for various industry clients.",
+      description: "Built responsive e-commerce storefronts, interactive course catalogs, news portals, and reusable UI components with a performance-focused approach.",
       skills: ["JavaScript", "React", "HTML5/CSS3", "MySQL", "REST APIs"],
     },
   ] as ExperienceItem[],

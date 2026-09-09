@@ -25,6 +25,8 @@ import {
 } from "lucide-react";
 import { PORTFOLIO_DATA, Project } from "@/data/portfolio-data";
 import { trackEvent } from "@/lib/analytics";
+import KineticText from "@/components/ui/kinetic-text";
+import ParallaxCard from "@/components/ui/parallax-card";
 import EcommerceMockup from "@/components/ui/mockups/ecommerce-mockup";
 import DicomMockup from "@/components/ui/mockups/dicom-mockup";
 import MobileMockup from "@/components/ui/mockups/mobile-mockup";
@@ -142,14 +144,10 @@ export default function ProjectsSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header Row: Title on Left, See All Pill on Right */}
         <div className="flex items-center justify-between mb-12">
-          <motion.h2
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+          <KineticText
+            text="Selected Work"
             className="text-3xl sm:text-4xl font-display font-semibold text-white tracking-tight"
-          >
-            Selected Work
-          </motion.h2>
+          />
 
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -166,7 +164,7 @@ export default function ProjectsSection() {
           </motion.div>
         </div>
 
-        {/* 2-Column Main Featured Grid */}
+        {/* 2-Column Main Featured Grid with 3D Parallax & Sentence Reveal */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.slice(0, 4).map((project, idx) => (
             <motion.div
@@ -175,47 +173,58 @@ export default function ProjectsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              whileHover={{ y: -6 }}
-              onClick={() => handleOpenProject(project)}
-              className="bg-[#121217] border border-white/10 rounded-[28px] p-4 sm:p-5 group relative shadow-2xl hover:border-[#00E599]/40 transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
-              {/* Image Showcase Container with Top-Right Floating Arrow */}
-              <div className="w-full aspect-[3/2] rounded-[20px] overflow-hidden relative bg-[#08080c] flex items-center justify-center">
-                {project.image ? (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                ) : (
-                  <div className="w-full h-full p-2">
-                    {renderMockupFallback(project.imageType)}
+              <ParallaxCard
+                onClick={() => handleOpenProject(project)}
+                className="bg-[#121217] border border-white/10 rounded-[28px] p-4 sm:p-5 group relative shadow-2xl hover:border-[#00E599]/40 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+              >
+                {/* Image Showcase Container with Top-Right Floating Arrow */}
+                <div className="w-full aspect-[3/2] rounded-[20px] overflow-hidden relative bg-[#08080c] flex items-center justify-center">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full p-2">
+                      {renderMockupFallback(project.imageType)}
+                    </div>
+                  )}
+
+                  {/* Top-Right Floating Arrow Icon */}
+                  <div className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-gray-300 group-hover:text-[#00E599] group-hover:border-[#00E599]/40 group-hover:bg-black/60 transition-all duration-300 shadow-lg">
+                    <ArrowUpRight className="w-4 h-4" />
                   </div>
-                )}
-
-                {/* Top-Right Floating Arrow Icon */}
-                <div className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-gray-300 group-hover:text-[#00E599] group-hover:border-[#00E599]/40 group-hover:bg-black/60 transition-all duration-300 shadow-lg">
-                  <ArrowUpRight className="w-4 h-4" />
-                </div>
-              </div>
-
-              {/* Bottom Details Section Under Image */}
-              <div className="pt-4 px-1 flex items-end justify-between gap-4">
-                <div className="space-y-1 min-w-0 flex-1">
-                  <h3 className="text-base sm:text-lg font-display font-semibold text-white tracking-tight group-hover:text-[#00E599] transition-colors truncate">
-                    {project.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-400 font-normal truncate">
-                    {project.description}
-                  </p>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-1.5">
-                  <span className="text-[10px] font-mono uppercase bg-white/5 border border-white/10 text-gray-300 px-3 py-1.5 rounded-lg tracking-wider font-medium">
-                    {project.category}
-                  </span>
+                {/* Bottom Details Section Under Image */}
+                <div className="pt-4 px-1 flex flex-col gap-2">
+                  <div className="flex items-end justify-between gap-4">
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <h3 className="text-base sm:text-lg font-display font-semibold text-white tracking-tight group-hover:text-[#00E599] transition-colors truncate">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-gray-400 font-normal truncate">
+                        {project.description}
+                      </p>
+                    </div>
+
+                    <div className="shrink-0 flex items-center gap-1.5">
+                      <span className="text-[10px] font-mono uppercase bg-white/5 border border-white/10 text-gray-300 px-3 py-1.5 rounded-lg tracking-wider font-medium">
+                        {project.category}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Hover Sentence Reveal Container */}
+                  <div className="max-h-0 opacity-0 group-hover:max-h-16 group-hover:opacity-100 transition-all duration-500 ease-out overflow-hidden pt-1">
+                    <p className="text-[11px] font-mono text-[#00E599] leading-relaxed truncate">
+                      ↳ {project.projectFocus || project.tags.join(" • ")}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </ParallaxCard>
             </motion.div>
           ))}
         </div>

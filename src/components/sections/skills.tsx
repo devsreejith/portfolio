@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import KineticText from "@/components/ui/kinetic-text";
 
 export default function SkillsSection() {
   const categories = PORTFOLIO_DATA.skills;
@@ -11,14 +12,10 @@ export default function SkillsSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-          <motion.h2
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-3xl sm:text-4xl font-display font-semibold text-white tracking-tight"
-          >
-            Skills & Expertise
-          </motion.h2>
+          <KineticText
+            text="Skills & Expertise"
+            className="text-3xl sm:text-4xl font-display font-semibold text-white tracking-tight justify-center"
+          />
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
