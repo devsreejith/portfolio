@@ -8,6 +8,7 @@ import {
   Atom,
   BarChart,
   Check,
+  Cloud,
   Code,
   CreditCard,
   Database,
@@ -83,6 +84,12 @@ const getTechInfo = (tag: string) => {
   }
   if (normalized.includes("jwt") || normalized.includes("auth")) {
     return { name: tag, role: "Security & Authentication", icon: Shield, color: "#00E599" };
+  }
+  if (normalized.includes("oci") || normalized.includes("oracle")) {
+    return { name: tag, role: "Cloud Infrastructure", icon: Cloud, color: "#F80000" };
+  }
+  if (normalized.includes("docker") || normalized.includes("container")) {
+    return { name: tag, role: "Containerization", icon: Server, color: "#2496ED" };
   }
   if (normalized.includes("rest") || normalized.includes("api") || normalized.includes("web api")) {
     return { name: tag, role: "API Architecture", icon: Globe, color: "#00E599" };
